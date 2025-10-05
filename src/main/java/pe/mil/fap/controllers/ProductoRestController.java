@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
 import pe.mil.fap.repositories.ProductoRepository;
 
 /**
@@ -32,7 +33,8 @@ public class ProductoRestController {
     ProductoRepository productRepository;
 
     @GetMapping()
-    public List<Producto> findAll() {
+    public List<Producto> findAll(@RequestHeader("X-User-Id") String userId) {
+        System.out.println("userId: " + userId);
         return productRepository.findAll();
     }
 
@@ -55,7 +57,8 @@ public class ProductoRestController {
     }
 
     @PostMapping
-    public ResponseEntity<?> post(@RequestBody Producto input) {
+    public ResponseEntity<?> post(@RequestBody Producto input, @RequestHeader("X-User-Id") String userId) {
+        input.setUserIdCreated(userId);
         Producto product = productRepository.save(input);
         return ResponseEntity.ok(product);
     }

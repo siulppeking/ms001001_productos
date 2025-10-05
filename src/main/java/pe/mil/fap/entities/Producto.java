@@ -23,5 +23,6 @@ public class Producto {
     private long id;
     private String code;
     private String name;
+    private String userIdCreated;
 
 }
